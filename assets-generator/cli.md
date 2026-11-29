@@ -109,7 +109,9 @@ import type { Preset } from '@vite-pwa/assets-generator/config';
 export const minimal2023Preset: Preset = {
   transparent: {
     sizes: [64, 192, 512],
-    favicons: [[48, 'favicon.ico']]
+    favicons: [
+	  [48, 'favicon.ico']
+	]
   },
   maskable: {
     sizes: [512]
@@ -221,7 +223,9 @@ import type { Preset } from '@vite-pwa/assets-generator/config';
 export const minimalPresetNoPadding: Preset = {
   transparent: {
     sizes: [64, 192, 512],
-    favicons: [[48, 'favicon.ico']],
+    favicons: [
+	  [48, 'favicon.ico']
+	],
     padding: 0
   },
   maskable: {
@@ -283,7 +287,10 @@ export default defineConfig({
   preset: {
     transparent: {
       sizes: [64, 192, 512],
-      favicons: [[48, 'favicon-48x48.ico'], [64, 'favicon.ico']]
+      favicons: [
+	    [48, 'favicon-48x48.ico'],
+	    [64, 'favicon.ico']
+	  ]
     },
     maskable: {
       sizes: [512]
@@ -353,7 +360,9 @@ export default defineConfig({
         quality: 60
       },
       name: (landscape, size, dark) => {
-        return `apple-splash-${landscape ? 'landscape' : 'portrait'}-${typeof dark === 'boolean' ? (dark ? 'dark-' : 'light-') : ''}${size.width}x${size.height}.png`
+        return `apple-splash-${landscape ? 'landscape' : 'portrait'}-${typeof dark === 'boolean'
+		  ? (dark ? 'dark-' : 'light-')
+		  : ''}${size.width}x${size.height}.png`
       }
     }, ['iPad Air 9.7"'])
   },
@@ -400,7 +409,9 @@ export default defineConfig({
         quality: 60
       },
       name: (landscape, size, dark) => {
-        return `apple-splash-${landscape ? 'landscape' : 'portrait'}-${typeof dark === 'boolean' ? (dark ? 'dark-' : 'light-') : ''}${size.width}x${size.height}.png`
+        return `apple-splash-${landscape ? 'landscape' : 'portrait'}-${typeof dark === 'boolean'
+		  ? (dark ? 'dark-' : 'light-')
+		  : ''}${size.width}x${size.height}.png`
       }
     },
     ['iPad Air 9.7"']

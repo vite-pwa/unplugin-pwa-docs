@@ -9,30 +9,71 @@ export async function transformHead({ pageData }: TransformContext): Promise<Hea
   const head: HeadConfig[] = []
 
   // prefetch fira font
-  head.push(['link', { rel: 'dns-prefetch', href: googleapis }])
-  head.push(['link', { rel: 'dns-prefetch', href: gstatic }])
-  head.push(['link', { rel: 'preconnect', crossorigin: 'anonymous', href: googleapis }])
-  head.push(['link', { rel: 'preconnect', crossorigin: 'anonymous', href: gstatic }])
+  head.push([
+    'link',
+    { rel: 'dns-prefetch', href: googleapis },
+  ])
+  head.push([
+    'link',
+    { rel: 'dns-prefetch', href: gstatic },
+  ])
+  head.push([
+    'link',
+    { rel: 'preconnect', crossorigin: 'anonymous', href: googleapis },
+  ])
+  head.push([
+    'link',
+    { rel: 'preconnect', crossorigin: 'anonymous', href: gstatic },
+  ])
 
   // non-blocking css
-  head.push(['link', { rel: 'preload', as: 'style', onload: 'this.onload=null;this.rel=\'stylesheet\'', href: firaFont }])
+  head.push([
+    'link',
+    {
+      rel: 'preload',
+      as: 'style',
+      onload: 'this.onload=null;this.rel=\'stylesheet\'',
+      href: firaFont,
+    },
+  ])
   head.push(['noscript', {}, `<link rel="stylesheet" crossorigin="anonymous" href="${firaFont}" />`])
 
   // logo images
-  head.push(['link', { rel: 'prefetch', href: '/unplugin-pwa-hero.svg' }])
-  head.push(['link', { rel: 'prefetch', href: '/unplugin-pwa-hero-dark.svg' }])
+  head.push([
+    'link',
+    { rel: 'prefetch', href: '/unplugin-pwa-hero.svg' },
+  ])
+  head.push([
+    'link',
+    { rel: 'prefetch', href: '/unplugin-pwa-hero-dark.svg' },
+  ])
 
   // banner for index page
   if (pageData.relativePath === 'index.md') {
-    head.push(['link', { rel: 'dns-prefetch', href: sponsors }])
-    head.push(['link', { rel: 'preconnect', crossorigin: 'anonymous', href: sponsors }])
-    head.push(['link', { rel: 'prefetch', href: '/icon_light.svg' }])
-    head.push(['link', { rel: 'prefetch', href: '/icon_dark.svg' }])
+    head.push([
+      'link',
+      { rel: 'dns-prefetch', href: sponsors },
+    ])
+    head.push([
+      'link',
+      { rel: 'preconnect', crossorigin: 'anonymous', href: sponsors },
+    ])
+    head.push([
+      'link',
+      { rel: 'prefetch', href: '/icon_light.svg' },
+    ])
+    head.push([
+      'link',
+      { rel: 'prefetch', href: '/icon_dark.svg' },
+    ])
   }
 
   // prompt for update image
   if (pageData.relativePath === 'guide/prompt-for-update.md') {
-    head.push(['link', { rel: 'prefetch', href: '/prompt-update.png' }])
+    head.push([
+      'link',
+      { rel: 'prefetch', href: '/prompt-update.png' },
+    ])
   }
 
   return head

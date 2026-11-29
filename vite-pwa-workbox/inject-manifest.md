@@ -26,7 +26,9 @@ precacheAndRoute(self.__WB_MANIFEST)
 // to allow work offline
 registerRoute(new NavigationRoute(
   createHandlerBoundToURL('index.html'),
-  { denylist: [/^\/backoffice/] },
+  {
+    denylist: [/^\/backoffice/]
+  },
 ))
 ```
 
@@ -172,7 +174,9 @@ setCatchHandler(({ event }): Promise<Response> => {
   switch (event.request.destination) {
     case 'document':
       return caches.match(fallback).then((r) => {
-        return r ? Promise.resolve(r) : Promise.resolve(Response.error())
+        return r
+		  ? Promise.resolve(r)
+		  : Promise.resolve(Response.error())
       })
     default:
       return Promise.resolve(Response.error())

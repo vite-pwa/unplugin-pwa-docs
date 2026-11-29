@@ -15,7 +15,12 @@ const loader = {
       }
       groupMap.get(s.pkg)!.items.push({ slug: s.slug, name: s.name, kind: s.kindLabel })
     }
-    return { total: symbols.length, groups: [...groupMap.values()] }
+    return {
+      total: symbols.length,
+      groups: [
+        ...groupMap.values(),
+      ],
+    }
   },
 }
 

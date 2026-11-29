@@ -14,15 +14,20 @@ export interface Integration extends Partial<DefaultTheme.TeamMember> {
 }
 
 function createLinks(i: Integration): Integration {
-  i.links = [{ icon: 'github', link: `https://github.com/${i.github}` }]
-  if (i.mastodon)
+  i.links = [
+    { icon: 'github', link: `https://github.com/${i.github}` },
+  ]
+  if (i.mastodon) {
     i.links.push({ icon: 'mastodon', link: `https://elk.zone/m.webtoo.ls/@${i.mastodon}` })
+  }
 
-  if (i.bluesky)
+  if (i.bluesky) {
     i.links.push({ icon: 'bluesky', link: `https://bsky.app/profile/${i.bluesky}` })
+  }
 
-  if (i.x)
+  if (i.x) {
     i.links.push({ icon: 'x', link: `https://x.com/${i.x}` })
+  }
 
   return i
 }
@@ -81,6 +86,14 @@ const plainIntegrations = [
     x: 'tan_stack',
     bluesky: 'tanstack.com',
     title: 'The open source application stack for the web',
+  },
+  {
+    avatar: '/integration-logos/rsbuild.svg',
+    name: 'Rsbuild',
+    github: 'web-infra-dev/rsbuild',
+    x: 'rspack_dev',
+    bluesky: 'rspack.dev',
+    title: 'Fast, extensible build tool for modern web development',
   },
   {
     avatar: '/integration-logos/remix.svg',

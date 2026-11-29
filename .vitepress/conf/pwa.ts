@@ -61,59 +61,77 @@ export default definePwaConfig({
         purpose: 'maskable',
       },
     ],
-    screenshots: [{
-      src: ogImagePWA,
-      sizes: '1200x630',
-      type: 'image/webp',
-      form_factor: 'wide',
-      label: 'Screenshot of PWA Ecosystem',
-    }],
-    shortcuts: [{
-      name: 'Getting Started',
-      description: 'Concepts and useful links for PWA (Progressive web applications): PWA made easy',
-      url: '/guide/',
-      icons: [{
-        src: 'shortcuts/guide.png',
-        sizes: '96x96',
-        type: 'image/png',
-      }],
-    }, {
-      name: 'Assets Generator',
-      description: 'Generate all the PWA assets from a single command and a single source image',
-      url: '/assets-generator/',
-      icons: [{
-        src: 'shortcuts/assets.png',
-        sizes: '96x96',
-        type: 'image/png',
-      }],
-    }, {
-      name: 'Frameworks',
-      description: 'All modern frameworks are supported: VanillaJS, TypeScript, Vue, React, Preact, Svelte, Solid, Web Components',
-      url: '/frameworks/',
-      icons: [{
-        src: 'shortcuts/frameworks.png',
-        sizes: '96x96',
-        type: 'image/png',
-      }],
-    }, {
-      name: 'Deploy',
-      description: 'Hints about how to deploy your PWA',
-      url: '/deployment/',
-      icons: [{
-        src: 'shortcuts/deploy.png',
-        sizes: '96x96',
-        type: 'image/png',
-      }],
-    }, {
-      name: 'Vite PWA Workbox',
-      description: 'Production-ready service worker libraries and tooling.',
-      url: '/vite-pwa-workbox/',
-      icons: [{
-        src: 'shortcuts/workbox.png',
-        sizes: '96x96',
-        type: 'image/png',
-      }],
-    }],
+    screenshots: [
+      {
+        src: ogImagePWA,
+        sizes: '1200x630',
+        type: 'image/webp',
+        form_factor: 'wide',
+        label: 'Screenshot of PWA Ecosystem',
+      },
+    ],
+    shortcuts: [
+      {
+        name: 'Getting Started',
+        description: 'Concepts and useful links for PWA (Progressive web applications): PWA made easy',
+        url: '/guide/',
+        icons: [
+          {
+            src: 'shortcuts/guide.png',
+            sizes: '96x96',
+            type: 'image/png',
+          },
+        ],
+      },
+      {
+        name: 'Assets Generator',
+        description: 'Generate all the PWA assets from a single command and a single source image',
+        url: '/assets-generator/',
+        icons: [
+          {
+            src: 'shortcuts/assets.png',
+            sizes: '96x96',
+            type: 'image/png',
+          },
+        ],
+      },
+      {
+        name: 'Frameworks',
+        description: 'All modern frameworks are supported: VanillaJS, TypeScript, Vue, React, Preact, Svelte, Solid, Web Components',
+        url: '/frameworks/',
+        icons: [
+          {
+            src: 'shortcuts/frameworks.png',
+            sizes: '96x96',
+            type: 'image/png',
+          },
+        ],
+      },
+      {
+        name: 'Deploy',
+        description: 'Hints about how to deploy your PWA',
+        url: '/deployment/',
+        icons: [
+          {
+            src: 'shortcuts/deploy.png',
+            sizes: '96x96',
+            type: 'image/png',
+          },
+        ],
+      },
+      {
+        name: 'Vite PWA Workbox',
+        description: 'Production-ready service worker libraries and tooling.',
+        url: '/vite-pwa-workbox/',
+        icons: [
+          {
+            src: 'shortcuts/workbox.png',
+            sizes: '96x96',
+            type: 'image/png',
+          },
+        ],
+      },
+    ],
     handle_links: 'preferred',
     launch_handler: {
       client_mode: ['navigate-existing', 'auto'],

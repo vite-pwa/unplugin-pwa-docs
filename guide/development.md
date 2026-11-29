@@ -172,7 +172,9 @@ If you register your custom service worker (not using `@unplugin-pwa/vite` virtu
 ```js
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(
-    import.meta.env.MODE === 'production' ? '/sw.js' : '/dev-sw.js?dev-sw'
+    import.meta.env.MODE === 'production'
+	  ? '/sw.js'
+	  : '/dev-sw.js?dev-sw'
   )
 }
 ```
@@ -181,8 +183,14 @@ If you are also using `import` statements instead `importScripts`, use the follo
 ```ts
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(
-    import.meta.env.MODE === 'production' ? '/sw.js' : '/dev-sw.js?dev-sw',
-    { type: import.meta.env.MODE === 'production' ? 'classic' : 'module' }
+    import.meta.env.MODE === 'production'
+	  ? '/sw.js'
+	  : '/dev-sw.js?dev-sw',
+    {
+	  type: import.meta.env.MODE === 'production'
+	    ? 'classic'
+	    : 'module'
+	}
   )
 }
 ```

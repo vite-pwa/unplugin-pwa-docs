@@ -35,10 +35,14 @@ export function apiSidebar() {
       : pkgName.startsWith('unplugin-pwa-')
         ? '@unplugin-pwa/'
         : ''
-    return replace ? `${prefix}${pkgName.replace(replace, '')}` : `${prefix}${pkgName}`
+    return replace
+      ? `${prefix}${pkgName.replace(replace, '')}`
+      : `${prefix}${pkgName}`
   }
 
-  return [...topLevel.entries()]
+  return [
+    ...topLevel.entries(),
+  ]
     .sort((a, b) => a[0].localeCompare(b[0]))
     .map(([pkgName, subPackages]) => ({
       text: getPkgName(pkgName),

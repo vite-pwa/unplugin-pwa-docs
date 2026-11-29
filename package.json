@@ -2,7 +2,7 @@
   "name": "unplugin-pwa-docs",
   "type": "module",
   "version": "0.0.0",
-  "packageManager": "pnpm@12.9.1",
+  "packageManager": "pnpm@12.23.0",
   "description": "PWA Ecosystem Documentation",
   "author": "antfu <anthonyfu117@hotmail.com>",
   "maintainers": [
@@ -32,7 +32,9 @@
     "astro-integration",
     "iles",
     "nuxt",
-    "nuxt module"
+    "nuxt module",
+    "rsbuild",
+    "workbox"
   ],
   "scripts": {
     "generate-avatars": "node scripts/prepare-avatars.mts",

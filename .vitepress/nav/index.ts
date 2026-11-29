@@ -188,6 +188,10 @@ const Frameworks: DefaultTheme.SidebarItem[] = [
     link: '/frameworks/tanstack',
   },
   {
+    text: 'Rsbuild',
+    link: '/frameworks/rsbuild',
+  },
+  {
     text: 'Remix <sup class="VPBadgeCustom warning">Deprecated</sup>',
     link: '/frameworks/remix',
   },
@@ -249,6 +253,10 @@ const Examples: DefaultTheme.SidebarItem[] = [
   {
     text: 'TanStack',
     link: '/examples/tanstack',
+  },
+  {
+    text: 'Rsbuild',
+    link: '/examples/rsbuild',
   },
   {
     text: 'Remix <sup class="VPBadgeCustom warning">Deprecated</sup>',
@@ -514,6 +522,10 @@ export const nav: DefaultTheme.NavItem[] = [
           {
             text: 'TanStack',
             link: 'https://github.com/vite-pwa/tanstack',
+          },
+          {
+            text: 'Rsbuild',
+            link: 'https://github.com/vite-pwa/rsbuild',
           },
           {
             text: 'Remix (deprecated)',

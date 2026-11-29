@@ -16,18 +16,24 @@ export interface CoreTeam extends Partial<DefaultTheme.TeamMember> {
 }
 
 function createLinks(tm: CoreTeam): CoreTeam {
-  tm.links = [{ icon: 'github', link: `https://github.com/${tm.github}` }]
-  if (tm.bluesky)
+  tm.links = [
+    { icon: 'github', link: `https://github.com/${tm.github}` },
+  ]
+  if (tm.bluesky) {
     tm.links.push({ icon: 'bluesky', link: `https://bsky.app/profile/${tm.bluesky}` })
+  }
 
-  if (tm.webtools)
+  if (tm.webtools) {
     tm.links.push({ icon: 'mastodon', link: `https://elk.zone/m.webtoo.ls/@${tm.webtools}` })
+  }
 
-  if (tm.discord)
+  if (tm.discord) {
     tm.links.push({ icon: 'discord', link: tm.discord })
+  }
 
-  if (tm.youtube)
+  if (tm.youtube) {
     tm.links.push({ icon: 'youtube', link: `https://www.youtube.com/@${tm.youtube}` })
+  }
 
   ;(tm as any).teamMember = true
 

@@ -54,7 +54,11 @@ export default defineConfig({
 
     // https://github.com/unocss/unocss
     Unocss({
-      presets: [presetWind3(), presetAttributify(), presetIcons()],
+      presets: [
+        presetWind3(),
+        presetAttributify(),
+        presetIcons(),
+      ],
     }),
     /* {
       name: 'fix-workbox-window-import',

@@ -11,27 +11,86 @@ export default withPwa(defineConfig({
   title: 'PWA Ecosystem',
   description,
   head: [
-    ['meta', { name: 'theme-color', content: '#ffffff' }],
-    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '48x48' }],
-    ['link', { rel: 'icon', href: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
-    ['link', { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#ffffff' }],
-    ['meta', { name: 'author', content: 'Anthony Fu, Joaquín Sánchez' }],
-    ['meta', {
-      name: 'keywords',
-      content: 'PWA, React, Vue, VitePress, Preact, Svelte, SvelteKit, workbox, SolidJS, Vite, vite-plugin, íles, Astro, Nuxt 3, Nuxt module, React router, TanStack, Remix',
-    }],
-    ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'PWA Ecosystem' }],
-    ['meta', { property: 'og:image', content: ogImage }],
-    ['meta', { property: 'og:description', content: description }],
-    ['meta', { property: 'og:url', content: ogUrl }],
-    ['meta', { name: 'twitter:description', content: description }],
-    ['meta', { name: 'twitter:title', content: 'PWA Ecosystem' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: ogImage }],
-    ['meta', { name: 'twitter:site', content: '@antfu7' }],
-    ['meta', { name: 'twitter:url', content: ogUrl }],
-    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' }],
+    [
+      'meta',
+      { name: 'theme-color', content: '#ffffff' },
+    ],
+    [
+      'link',
+      { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+    ],
+    [
+      'link',
+      {
+        rel: 'icon',
+        href: '/favicon.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
+      },
+    ],
+    [
+      'link',
+      { rel: 'mask-icon', href: '/safari-pinned-tab.svg', color: '#ffffff' },
+    ],
+    [
+      'meta',
+      { name: 'author', content: 'Anthony Fu, Joaquín Sánchez' },
+    ],
+    [
+      'meta',
+      {
+        name: 'keywords',
+        content: 'PWA, React, Vue, VitePress, Preact, Svelte, SvelteKit, workbox, SolidJS, Vite, vite-plugin, íles, Astro, Nuxt 3, Nuxt module, React router, TanStack, Rsbuild, Remix',
+      },
+    ],
+    [
+      'meta',
+      { property: 'og:type', content: 'website' },
+    ],
+    [
+      'meta',
+      { property: 'og:title', content: 'PWA Ecosystem' },
+    ],
+    [
+      'meta',
+      { property: 'og:image', content: ogImage },
+    ],
+    [
+      'meta',
+      { property: 'og:description', content: description },
+    ],
+    [
+      'meta',
+      { property: 'og:url', content: ogUrl },
+    ],
+    [
+      'meta',
+      { name: 'twitter:description', content: description },
+    ],
+    [
+      'meta',
+      { name: 'twitter:title', content: 'PWA Ecosystem' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:image', content: ogImage },
+    ],
+    [
+      'meta',
+      { name: 'twitter:site', content: '@antfu7' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:url', content: ogUrl },
+    ],
+    [
+      'link',
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
+    ],
   ],
   srcExclude: ['README.md', 'CONTRIBUTING.md'],
   // TODO: fix workbox dead links at workbox GH repo

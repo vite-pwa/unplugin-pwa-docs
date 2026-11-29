@@ -11,7 +11,9 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   size: 'medium',
 })
-const dimension = computed(() => 'teamMember' in props.member ? '96' : '64')
+const dimension = computed(() => 'teamMember' in props.member
+  ? '96'
+  : '64')
 </script>
 
 <template>

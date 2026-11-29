@@ -28,7 +28,14 @@ const KIND: Record<number, string> = {
 }
 const DOCUMENTED = new Set([8, 32, 64, 128, 256, 2097152])
 const CONTAINER = new Set([1, 2, 4])
-export const KIND_ORDER = ['Class', 'Function', 'Interface', 'Type Alias', 'Enumeration', 'Variable']
+export const KIND_ORDER = [
+  'Class',
+  'Function',
+  'Interface',
+  'Type Alias',
+  'Enumeration',
+  'Variable',
+]
 
 export interface ApiSymbol {
   pkg: string
@@ -57,7 +64,9 @@ export function slugify(...parts: string[]): string {
 // the package structure (e.g. workbox-swkit/cacheable-response/cacheableresponseplugin).
 function symbolPath(pkg: string, mod: string, name: string): string {
   const namePart = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-  return mod ? `${pkg}/${mod}/${namePart}` : `${pkg}/${namePart}`
+  return mod
+    ? `${pkg}/${mod}/${namePart}`
+    : `${pkg}/${namePart}`
 }
 
 function prettyModule(name: string): string {
@@ -75,17 +84,29 @@ function collect(node: any, pkg: string, mod: string, out: ApiSymbol[], ids: Set
         continue
       }
       ids.add(c.id)
-      const actualMod = isRootModule(mod) ? '' : mod
+      const actualMod = isRootModule(mod)
+        ? ''
+        : mod
       let slug = symbolPath(pkg, actualMod, c.name)
       let i = 2
       while (slugs.has(slug)) {
         slug = `${slug}-${i++}`
       }
       slugs.add(slug)
-      out.push({ pkg, module: actualMod, name: c.name, kind: c.kind, kindLabel: KIND[c.kind] ?? 'Type', slug, reflection: c })
+      out.push({
+        pkg,
+        module: actualMod,
+        name: c.name,
+        kind: c.kind,
+        kindLabel: KIND[c.kind] ?? 'Type',
+        slug,
+        reflection: c,
+      })
     }
     else if (CONTAINER.has(c.kind)) {
-      const newMod = c.kind === 2 ? prettyModule(c.name) : mod
+      const newMod = c.kind === 2
+        ? prettyModule(c.name)
+        : mod
       collect(c, pkg, newMod, out, ids, slugs)
     }
   }
@@ -111,7 +132,9 @@ export function getPackages(): PackageGroup[] {
       map.set(key, {
         pkg: s.pkg,
         module: s.module,
-        label: s.module ? `${s.pkg}/${s.module}` : s.pkg,
+        label: s.module
+          ? `${s.pkg}/${s.module}`
+          : s.pkg,
         slug: slugify(s.pkg, s.module || 'index'),
         symbols: [],
       })
@@ -130,7 +153,9 @@ export function getPackages(): PackageGroup[] {
       })
     }
   }
-  return [...map.values()].sort((a, b) => {
+  return [
+    ...map.values(),
+  ].sort((a, b) => {
     if (a.pkg !== b.pkg) {
       return a.pkg.localeCompare(b.pkg)
     }

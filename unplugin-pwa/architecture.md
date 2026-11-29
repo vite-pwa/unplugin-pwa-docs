@@ -56,7 +56,7 @@ flowchart LR
     class Nuxt,Vanilla framework;
 ```
 
-### Vanilla Vite Lifecycle Diagram (Execution Flow)
+## Vanilla Vite Lifecycle Diagram (Execution Flow)
 
 ```mermaid
 sequenceDiagram
@@ -104,7 +104,7 @@ sequenceDiagram
     deactivate Builder
 ```
 
-### Nuxt + Vite Lifecycle Diagram (Execution Flow)
+## Nuxt + Vite Lifecycle Diagram (Execution Flow)
 
 > [!NOTE]
 > **On Lifecycle Execution:**
