@@ -95,19 +95,21 @@ You can add this code to the plugin on your `vite.config.ts` file to add a `Back
 ```ts
 VitePWA({
   workbox: {
-    runtimeCaching: [{
-      handler: 'NetworkOnly',
-      urlPattern: /\/api\/.*\.json/,
-      method: 'POST',
-      options: {
-        backgroundSync: {
-          name: 'myQueueName',
-          options: {
-            maxRetentionTime: 24 * 60
+    runtimeCaching: [
+	  {
+        handler: 'NetworkOnly',
+        urlPattern: /\/api\/.*\.json/,
+        method: 'POST',
+        options: {
+          backgroundSync: {
+            name: 'myQueueName',
+            options: {
+              maxRetentionTime: 24 * 60
+            }
           }
         }
       }
-    }]
+	]
   }
 })
 ```

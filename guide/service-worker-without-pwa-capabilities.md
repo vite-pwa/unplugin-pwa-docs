@@ -48,7 +48,9 @@ Use the code below in your entry point module:
 // src/main.js or src/main.ts
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(
-    import.meta.env.MODE === 'production' ? '/service-worker.js' : '/dev-sw.js?dev-sw'
+    import.meta.env.MODE === 'production'
+	  ? '/service-worker.js'
+	  : '/dev-sw.js?dev-sw'
   )
 }
 ```
@@ -58,8 +60,14 @@ If you're using import statements inside your service worker (will work only on 
 // src/main.js or src/main.ts
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register(
-    import.meta.env.MODE === 'production' ? '/service-worker.js' : '/dev-sw.js?dev-sw',
-    { type: import.meta.env.MODE === 'production' ? 'classic' : 'module' }
+    import.meta.env.MODE === 'production'
+	  ? '/service-worker.js'
+	  : '/dev-sw.js?dev-sw',
+    {
+	  type: import.meta.env.MODE === 'production'
+	    ? 'classic'
+	    : 'module'
+	}
   )
 }
 ```

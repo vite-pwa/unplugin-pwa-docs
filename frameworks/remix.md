@@ -48,7 +48,9 @@ const { RemixVitePWAPlugin, RemixPWAPreset } = RemixVitePWA()
 export default defineConfig({
   plugins: [
     remix({
-      presets: [RemixPWAPreset()],
+      presets: [
+	    RemixPWAPreset()
+	  ],
     }),
     RemixVitePWAPlugin({
       // PWA options

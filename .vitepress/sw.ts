@@ -100,7 +100,9 @@ if (import.meta.env.PROD) {
     new NetworkFirst({
       cacheName: 'google-fonts-cache',
       plugins: [
-        new CacheableResponsePlugin({ statuses: [0, 200] }),
+        new CacheableResponsePlugin({
+          statuses: [0, 200],
+        }),
         // we only need a few entries
         new ExpirationPlugin({
           maxEntries: 10,
@@ -116,7 +118,9 @@ if (import.meta.env.PROD) {
     new StaleWhileRevalidate({
       cacheName: 'google-fonts-cache',
       plugins: [
-        new CacheableResponsePlugin({ statuses: [0, 200] }),
+        new CacheableResponsePlugin({
+          statuses: [0, 200],
+        }),
         // we only need a few entries
         new ExpirationPlugin({
           maxEntries: 10,
@@ -132,7 +136,9 @@ if (import.meta.env.PROD) {
     new NetworkFirst({
       cacheName: 'jsdelivr-images-cache',
       plugins: [
-        new CacheableResponsePlugin({ statuses: [0, 200] }),
+        new CacheableResponsePlugin({
+          statuses: [0, 200],
+        }),
         // we only need a few entries
         new ExpirationPlugin({
           maxEntries: 10,
@@ -145,7 +151,9 @@ if (import.meta.env.PROD) {
   // api pages assets
   registerRoute(
     ({ sameOrigin, url }) => {
-      return sameOrigin ? apiAssetRegexp.test(url.pathname) : false
+      return sameOrigin
+        ? apiAssetRegexp.test(url.pathname)
+        : false
     },
     new NetworkFirst({
       cacheName: API_CACHE_NAME,
@@ -163,7 +171,9 @@ if (import.meta.env.PROD) {
   // api pages
   registerRoute(
     ({ sameOrigin, url }) => {
-      return sameOrigin ? API_PAGE_REGEX.test(url.pathname) : false
+      return sameOrigin
+        ? API_PAGE_REGEX.test(url.pathname)
+        : false
     },
     new NetworkFirst({
       cacheName: API_CACHE_NAME,

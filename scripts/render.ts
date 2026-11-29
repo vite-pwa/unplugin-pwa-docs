@@ -120,10 +120,14 @@ function renderType(t: any): string {
   switch (t.type) {
     case 'intrinsic': return t.name
     case 'reference': {
-      const args = t.typeArguments?.length ? `<${t.typeArguments.map(renderType).join(', ')}>` : ''
+      const args = t.typeArguments?.length
+        ? `<${t.typeArguments.map(renderType).join(', ')}>`
+        : ''
       return `${t.name}${args}`
     }
-    case 'literal': return typeof t.value === 'string' ? `"${t.value}"` : String(t.value)
+    case 'literal': return typeof t.value === 'string'
+      ? `"${t.value}"`
+      : String(t.value)
     case 'union': return t.types.map(renderType).join(' | ')
     case 'intersection': return t.types.map(renderType).join(' & ')
     case 'array': return `${renderType(t.elementType)}[]`
@@ -171,13 +175,19 @@ function sig(name: string, s: any): string {
 function pkgLabel(s: ApiSymbol): string {
   if (s.pkg.startsWith('workbox-')) {
     // return s.module ? `@vite-pwa/${s.pkg}${s.module ? `/${s.module}` : ''}` : s.pkg
-    return `@vite-pwa/${s.pkg}${s.module ? `/${s.module}` : ''}`
+    return `@vite-pwa/${s.pkg}${s.module
+      ? `/${s.module}`
+      : ''}`
   }
   if (s.pkg.startsWith('unplugin-pwa-')) {
     // return s.module ? `@unplugin-pwa/${s.pkg.slice('unplugin-pwa-'.length)}${s.module ? `/${s.module}` : ''}` : s.pkg
-    return `@unplugin-pwa/${s.pkg.slice('unplugin-pwa-'.length)}${s.module ? `/${s.module}` : ''}`
+    return `@unplugin-pwa/${s.pkg.slice('unplugin-pwa-'.length)}${s.module
+      ? `/${s.module}`
+      : ''}`
   }
-  return s.module ? `${s.pkg}/${s.module}` : s.pkg
+  return s.module
+    ? `${s.pkg}/${s.module}`
+    : s.pkg
 }
 
 export interface PackageOptions {
@@ -196,7 +206,9 @@ export function renderPackageHTML(pkg: PackageGroup, options?: PackageOptions): 
       : ['', ''] as const
   console.log(prefix, pkg.label)
   const { title: pkgTitle, frontmatter, badge = 'package' } = options || {}
-  const badgeText = badge === 'package' ? 'Package' : 'Subpackage'
+  const badgeText = badge === 'package'
+    ? 'Package'
+    : 'Subpackage'
   const title = pkgTitle || `${badgeText} ${prefix}${pkg.label}`
   out.push(frontmatter || `--\ntitle: '${title}'\n---\n\n`)
   out.push(`# ${title}`, '')
@@ -237,7 +249,9 @@ export function renderPackageHTML(pkg: PackageGroup, options?: PackageOptions): 
         || (s.reflection.signatures ?? [])
           .map((signature: any) => renderCommentShort(signature.comment))
           .find(Boolean)
-      return d ? ` ${htmlEscape(d)}` : ''
+      return d
+        ? ` ${htmlEscape(d)}`
+        : ''
     }
 
     if (kind === 'Enumeration' || kind === 'Interface' || kind === 'Class') {
@@ -326,7 +340,9 @@ export function renderSymbolHTML(s: ApiSymbol): string {
             const items = ps.map((p: any) => {
               // Indent the comment so it sits properly under the Markdown list bullet
               const commentLines = renderComment(p.comment).split('\n')
-              const indentedComment = commentLines.map((line, idx) => idx === 0 ? line : `  ${line}`).join('\n')
+              const indentedComment = commentLines.map((line, idx) => idx === 0
+                ? line
+                : `  ${line}`).join('\n')
               return `- \`${p.name}\` – ${indentedComment}`
             }).join('\n\n')
 
@@ -365,7 +381,9 @@ export function renderSymbolHTML(s: ApiSymbol): string {
             if (ps.length) {
               const items = ps.map((p: any) => {
                 const commentLines = renderComment(p.comment).split('\n')
-                const indentedComment = commentLines.map((line, idx) => idx === 0 ? line : `  ${line}`).join('\n')
+                const indentedComment = commentLines.map((line, idx) => idx === 0
+                  ? line
+                  : `  ${line}`).join('\n')
                 return `- \`${p.name}\` – ${indentedComment}`
               }).join('\n\n')
 
@@ -397,7 +415,9 @@ export function renderSymbolHTML(s: ApiSymbol): string {
           if (ps.length) {
             const items = ps.map((p: any) => {
               const commentLines = renderComment(p.comment).split('\n')
-              const indentedComment = commentLines.map((line, idx) => idx === 0 ? line : `  ${line}`).join('\n')
+              const indentedComment = commentLines.map((line, idx) => idx === 0
+                ? line
+                : `  ${line}`).join('\n')
               return `- \`${p.name}\` – ${indentedComment}`
             }).join('\n\n')
 
@@ -433,7 +453,9 @@ function renderProperties(children: any[]): string {
     const def = getDefault(p.comment)
     const typeStr = renderType(p.type)
     const descText = renderComment(p.comment)
-    out.push(`<tr><td data-label="Property"><code>${htmlEscape(p.name)}${opt}</code></td><td data-label="Type"><code>${htmlEscape(typeStr)}</code></td><td data-label="Default">${def ? `<code>${htmlEscape(def)}</code>` : ''}</td><td data-label="Description">${htmlEscape(descText)}</td></tr>`)
+    out.push(`<tr><td data-label="Property"><code>${htmlEscape(p.name)}${opt}</code></td><td data-label="Type"><code>${htmlEscape(typeStr)}</code></td><td data-label="Default">${def
+      ? `<code>${htmlEscape(def)}</code>`
+      : ''}</td><td data-label="Description">${htmlEscape(descText)}</td></tr>`)
   }
   out.push('</tbody></table>')
   return out.join('\n')
