@@ -26,7 +26,7 @@ The following breaking changes were introduced in the packages:
 - `workbox-sw` not yet available (missing CDN distribution).
 
 ::: tip Upstream Workbox Concepts
-For general background on Workbox caching strategies and an example custom service worker, see [OpenPWA's Workbox reference](https://openpwa.net/reference/service-worker/workbox/) (note that `@vite-pwa/workbox` modernizes those modules as pure ESM under `@vite-pwa/workbox-swkit`).
+For general background on Workbox caching strategies and an example custom service worker, see [OpenPWA's Workbox reference](https://openpwa.net/reference/service-worker/workbox/) (note that Vite PWA Workbox modernizes those modules as pure ESM under `@vite-pwa/workbox-swkit`).
 :::
 
 ## New Features
