@@ -25,6 +25,10 @@ The following breaking changes were introduced in the packages:
 - Removed offline Google Analytics support.
 - `workbox-sw` not yet available (missing CDN distribution).
 
+::: tip Upstream Workbox Concepts
+For general background on Workbox caching strategies and an example custom service worker, see [OpenPWA's Workbox reference](https://openpwa.net/reference/service-worker/workbox/) (note that Vite PWA Workbox modernizes those modules as pure ESM under `@vite-pwa/workbox-swkit`).
+:::
+
 ## New Features
 
 `@vite-pwa/workbox-build` adds these new features:
