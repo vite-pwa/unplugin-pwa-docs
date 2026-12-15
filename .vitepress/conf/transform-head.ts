@@ -38,17 +38,7 @@ export async function transformHead({ pageData }: TransformContext): Promise<Hea
   ])
   head.push(['noscript', {}, `<link rel="stylesheet" crossorigin="anonymous" href="${firaFont}" />`])
 
-  // logo images
-  head.push([
-    'link',
-    { rel: 'prefetch', href: '/unplugin-pwa-hero.svg' },
-  ])
-  head.push([
-    'link',
-    { rel: 'prefetch', href: '/unplugin-pwa-hero-dark.svg' },
-  ])
-
-  // banner for index page
+  // sponsors image on the index page
   if (pageData.relativePath === 'index.md') {
     head.push([
       'link',
@@ -57,14 +47,6 @@ export async function transformHead({ pageData }: TransformContext): Promise<Hea
     head.push([
       'link',
       { rel: 'preconnect', crossorigin: 'anonymous', href: sponsors },
-    ])
-    head.push([
-      'link',
-      { rel: 'prefetch', href: '/icon_light.svg' },
-    ])
-    head.push([
-      'link',
-      { rel: 'prefetch', href: '/icon_dark.svg' },
     ])
   }
 
