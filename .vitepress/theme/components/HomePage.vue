@@ -59,7 +59,7 @@ const useIntegrations = computed(() => {
           </div>
           <p class="text-center opacity-75">
             <a href="https://www.netlify.com" rel="noopener noreferrer">
-              <img src="/netlify.svg" alt="Deploys by Netlify" width="114" height="151">
+              <img src="/netlify.svg" alt="Deploys by Netlify" width="114" height="151" loading="lazy">
             </a>
           </p>
         </div>
